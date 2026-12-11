@@ -1,0 +1,90 @@
+
+{
+    "FIXED_FIELDS": [
+        "<GROUP>.log_folder_name",
+        "<GROUP>.session_file_name",
+        "<GROUP>.lock_file_name",
+        "<GROUP>.log_prefix",
+        "<GROUP>.destination_prompt",
+        "<GROUP>.minimum_source_count",
+        "<GROUP>.maximum_source_count",
+        "<GROUP>.default_copy_arguments",
+        "<GROUP>.copy_options",
+        "<GROUP>.source_options",
+        "<GROUP>.audit_pattern"
+    ],
+    "EDITABLE_FIELDS": [
+        "<GROUP>",
+        "<GROUP>.log_folder_name",
+        "<GROUP>.session_file_name",
+        "<GROUP>.lock_file_name",
+        "<GROUP>.log_prefix",
+        "<GROUP>.destination_prompt",
+        "<GROUP>.minimum_source_count",
+        "<GROUP>.maximum_source_count",
+        "<GROUP>.default_copy_arguments",
+        "<GROUP>.copy_options",
+        "<GROUP>.source_options",
+        "<GROUP>.audit_pattern"
+    ],
+    "EXAMPLE": {
+        "default": {
+            "log_folder_name": "CopyLogs",
+            "session_file_name": "CopySession.json",
+            "lock_file_name": "Copy.lock",
+            "log_prefix": "Copy",
+            "destination_prompt": "Select the copy destination:",
+            "minimum_source_count": 1,
+            "maximum_source_count": 99999,
+            "default_copy_arguments": [
+                "-a",
+                "--no-owner",
+                "--no-group",
+                "--no-devices",
+                "--no-specials",
+                "--progress",
+                "--itemize-changes",
+                "--stats"
+            ],
+            "copy_options": {
+                "Skip Existing Files": [
+                    "--ignore-existing"
+                ],
+                "Update Changed Files": [],
+                "Overwrite Existing Files": [
+                    "--ignore-times"
+                ]
+            },
+            "source_options": [
+                "Add Files",
+                "Add Folders",
+                "View Selected Sources",
+                "Remove Selected Sources",
+                "Continue"
+            ],
+            "audit_pattern": "^copying:|^completed source:|^started:|^destination:|^copy mode:|error|failed|warning|^[<>ch.][fdlsD][^ ]* |^number of |^total |^sent |^received "
+        }
+    },
+    "DESCRIPTION": {
+        "<GROUP>": "Each top-level JSON key represents a named copy configuration. The current copy action automatically selects the first configured group.",
+        "<GROUP>.log_folder_name": "Required. Name of the log directory created inside the selected copy destination. Must be a single directory name.",
+        "<GROUP>.session_file_name": "Required. JSON filename used to store selected sources, copy mode and session status. Stored inside the log directory. Must be a single filename.",
+        "<GROUP>.lock_file_name": "Required. Filename used to prevent simultaneous copy operations using the same lock. Stored inside the application's Application Support directory. Must be a single filename.",
+        "<GROUP>.log_prefix": "Required. Prefix used when creating progress and audit log filenames.",
+        "<GROUP>.destination_prompt": "Required. Text displayed in the native macOS destination folder selection dialog.",
+        "<GROUP>.minimum_source_count": "Required. Minimum number of source files or folders that must be selected. Must be an integer greater than or equal to one.",
+        "<GROUP>.maximum_source_count": "Required. Maximum number of source files or folders that may be selected. Must be an integer greater than or equal to minimum_source_count.",
+        "<GROUP>.default_copy_arguments": "Required. List of common rsync arguments applied to every copy operation. The default arguments preserve directory structure and file metadata without preserving ownership, groups, device files or special files. Do not add deletion arguments if existing destination files must be retained.",
+        "<GROUP>.copy_options": "Required. Dictionary mapping displayed copy mode names to lists of additional rsync arguments. The first option is selected by default.",
+        "<GROUP>.copy_options.Skip Existing Files": "Copies missing files while leaving existing destination files unchanged.",
+        "<GROUP>.copy_options.Update Changed Files": "Copies missing files and updates files whose size or modification time differs.",
+        "<GROUP>.copy_options.Overwrite Existing Files": "Copies source files regardless of whether their size and modification time match existing destination files.",
+        "<GROUP>.source_options": "Required. List of supported source selection operations. The operation names must match those recognised by copy_utils.py.",
+        "<GROUP>.source_options.Add Files": "Open the native macOS file selection dialog to add one or more source files.",
+        "<GROUP>.source_options.Add Folders": "Open the native macOS folder selection dialog to add one or more source folders.",
+        "<GROUP>.source_options.View Selected Sources": "Display the currently selected source paths.",
+        "<GROUP>.source_options.Remove Selected Sources": "Select and remove a previously selected source from the current selection.",
+        "<GROUP>.source_options.Continue": "Complete source selection when the configured source count requirements are satisfied.",
+        "<GROUP>.audit_pattern": "Required. Regular expression identifying messages included in the filtered audit log. Matching is case-insensitive. The complete command output is retained in the progress log."
+    }
+}

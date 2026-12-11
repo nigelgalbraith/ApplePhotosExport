@@ -1,0 +1,39 @@
+
+{
+    "default": {
+        "log_folder_name": "CopyLogs",
+        "session_file_name": "CopySession.json",
+        "lock_file_name": "Copy.lock",
+        "log_prefix": "Copy",
+        "destination_prompt": "Select the copy destination:",
+        "minimum_source_count": 1,
+        "maximum_source_count": 99999,
+        "default_copy_arguments": [
+            "-a",
+            "--no-owner",
+            "--no-group",
+            "--no-devices",
+            "--no-specials",
+            "--progress",
+            "--itemize-changes",
+            "--stats"
+        ],
+        "copy_options": {
+            "Skip Existing Files": [
+                "--ignore-existing"
+            ],
+            "Update Changed Files": [],
+            "Overwrite Existing Files": [
+                "--ignore-times"
+            ]
+        },
+        "source_options": [
+            "Add Files",
+            "Add Folders",
+            "View Selected Sources",
+            "Remove Selected Sources",
+            "Continue"
+        ],
+        "audit_pattern": "^copying:|^completed source:|^started:|^destination:|^copy mode:|error|failed|warning|^[<>ch.][fdlsD][^ ]* |^number of |^total |^sent |^received "
+    }
+}

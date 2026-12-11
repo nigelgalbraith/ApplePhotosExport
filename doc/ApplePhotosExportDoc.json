@@ -1,0 +1,159 @@
+
+{
+    "FIXED_FIELDS": [
+        "<GROUP>.python_version",
+        "<GROUP>.bin_directory",
+        "<GROUP>.log_folder_name",
+        "<GROUP>.session_file_name",
+        "<GROUP>.lock_file_name",
+        "<GROUP>.log_prefix",
+        "<GROUP>.report_prefix",
+        "<GROUP>.destination_prompt",
+        "<GROUP>.download_missing",
+        "<GROUP>.incremental_export",
+        "<GROUP>.cloud_arguments",
+        "<GROUP>.update_arguments",
+        "<GROUP>.export_arguments",
+        "<GROUP>.organisation_options",
+        "<GROUP>.version_options",
+        "<GROUP>.media_options",
+        "<GROUP>.settings_options",
+        "<GROUP>.audit_pattern",
+        "<GROUP>.summary_pattern",
+        "<GROUP>.error_pattern",
+        "<GROUP>.success_pattern"
+    ],
+    "EDITABLE_FIELDS": [
+        "<GROUP>",
+        "<GROUP>.python_version",
+        "<GROUP>.bin_directory",
+        "<GROUP>.log_folder_name",
+        "<GROUP>.session_file_name",
+        "<GROUP>.lock_file_name",
+        "<GROUP>.log_prefix",
+        "<GROUP>.report_prefix",
+        "<GROUP>.destination_prompt",
+        "<GROUP>.download_missing",
+        "<GROUP>.incremental_export",
+        "<GROUP>.cloud_arguments",
+        "<GROUP>.update_arguments",
+        "<GROUP>.export_arguments",
+        "<GROUP>.organisation_options",
+        "<GROUP>.version_options",
+        "<GROUP>.media_options",
+        "<GROUP>.settings_options",
+        "<GROUP>.audit_pattern",
+        "<GROUP>.summary_pattern",
+        "<GROUP>.error_pattern",
+        "<GROUP>.success_pattern"
+    ],
+    "EXAMPLE": {
+        "default": {
+            "python_version": "3.13",
+            "bin_directory": ".local/bin",
+            "log_folder_name": "ExportLogs",
+            "session_file_name": "ExportSession.json",
+            "lock_file_name": "Export.lock",
+            "log_prefix": "Export",
+            "report_prefix": "ExportReport",
+            "destination_prompt": "Select the photo export destination:",
+            "download_missing": true,
+            "incremental_export": true,
+            "cloud_arguments": [
+                "--download-missing",
+                "--use-photokit"
+            ],
+            "update_arguments": [
+                "--update"
+            ],
+            "export_arguments": [
+                "--verbose",
+                "--verbose",
+                "--timestamp",
+                "--no-progress",
+                "--theme",
+                "plain",
+                "--report"
+            ],
+            "organisation_options": {
+                "By Album": [
+                    "--directory",
+                    "{album}",
+                    "--in-album"
+                ],
+                "Preserve Folder and Album Hierarchy": [
+                    "--directory",
+                    "{folder_album}",
+                    "--in-album"
+                ],
+                "By Year": [
+                    "--directory",
+                    "{created.year}"
+                ],
+                "By Year and Month": [
+                    "--directory",
+                    "{created.year}/{created.mm}"
+                ],
+                "By Year, Month and Day": [
+                    "--directory",
+                    "{created.year}/{created.mm}/{created.dd}"
+                ],
+                "All Photos - Single Folder": [],
+                "Unassigned Photos Only": [
+                    "--not-in-album"
+                ]
+            },
+            "version_options": {
+                "Originals Only": [
+                    "--skip-edited"
+                ],
+                "Edited Versions Where Available": [
+                    "--skip-original-if-edited"
+                ],
+                "Originals and Edited Versions": []
+            },
+            "media_options": {
+                "Photos and Videos": [],
+                "Photos Only": [
+                    "--only-photos",
+                    "--skip-live"
+                ],
+                "Videos Only": [
+                    "--only-movies"
+                ]
+            },
+            "settings_options": [
+                "Download Missing iCloud Originals",
+                "Incremental Export"
+            ],
+            "audit_pattern": "exported|exporting|copied|updated|skipped|missing|error|failed|warning|processed:|elapsed time:|^started:|^operation:|^previous run:|^destination:|^organisation:|^versions:|^media type:|^icloud downloads:|^incremental export:|^checking|^installing|^starting|^apple photos export|^====",
+            "summary_pattern": "Processed:.*missing:.*error:",
+            "error_pattern": "missing: [1-9][0-9]*|error: [1-9][0-9]*",
+            "success_pattern": "missing: 0, error: 0([^0-9]|$)"
+        }
+    },
+    "DESCRIPTION": {
+        "<GROUP>": "Each top-level JSON key represents a named Apple Photos export configuration. The current export action automatically uses the first configured group.",
+        "<GROUP>.python_version": "Required. Python version used by uv when installing OSXPhotos.",
+        "<GROUP>.bin_directory": "Required. Directory containing managed application executables, relative to the user's home directory or specified as an absolute path.",
+        "<GROUP>.log_folder_name": "Required. Name of the log directory created inside the selected export destination. Must be a single directory name.",
+        "<GROUP>.session_file_name": "Required. JSON filename used to store export settings and session status. Stored inside the log directory. Must be a single filename.",
+        "<GROUP>.lock_file_name": "Required. Filename used to prevent simultaneous Apple Photos export operations. Stored in the application's Application Support directory. Use a single filename.",
+        "<GROUP>.log_prefix": "Required. Prefix used when creating progress and audit log filenames.",
+        "<GROUP>.report_prefix": "Required. Prefix used when creating the CSV export report. A timestamp, process identifier and CSV extension are appended automatically.",
+        "<GROUP>.destination_prompt": "Required. Text displayed in the native macOS destination folder selection dialog.",
+        "<GROUP>.download_missing": "Required. Boolean controlling whether downloading missing iCloud originals is selected by default. True enables the default selection. False disables it.",
+        "<GROUP>.incremental_export": "Required. Boolean controlling whether incremental export is selected by default. True enables the default selection. False disables it. Resuming an existing export always enables incremental export.",
+        "<GROUP>.cloud_arguments": "Required. List of OSXPhotos command arguments applied when downloading missing iCloud originals is enabled.",
+        "<GROUP>.update_arguments": "Required. List of OSXPhotos command arguments applied when incremental export is enabled.",
+        "<GROUP>.export_arguments": "Required. List of common OSXPhotos export arguments. The report argument must remain last because the generated CSV report path is appended automatically.",
+        "<GROUP>.organisation_options": "Required. Dictionary mapping displayed folder organisation options to lists of OSXPhotos command arguments. The first option is selected by default. Empty argument lists are permitted.",
+        "<GROUP>.version_options": "Required. Dictionary mapping photograph and video version options to lists of OSXPhotos command arguments. The first option is selected by default. Empty argument lists are permitted.",
+        "<GROUP>.media_options": "Required. Dictionary mapping media selection options to lists of OSXPhotos command arguments. The first option is selected by default. Empty argument lists are permitted.",
+        "<GROUP>.settings_options": "Required. List containing exactly two distinct option labels. The first controls downloading missing iCloud originals and the second controls incremental export. Their order must be preserved.",
+        "<GROUP>.audit_pattern": "Required. Regular expression identifying messages included in the filtered audit log. Matching is case-insensitive. The complete output is retained in the progress log.",
+        "<GROUP>.summary_pattern": "Required. Regular expression identifying the OSXPhotos export summary in the progress log. Matching is case-sensitive. The last matching line is used.",
+        "<GROUP>.error_pattern": "Required. Regular expression identifying nonzero missing-file or error counts in the export summary.",
+        "<GROUP>.success_pattern": "Required. Regular expression identifying a successful export summary with no missing files or errors. Successful completion also requires a nonempty CSV report."
+    }
+}

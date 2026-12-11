@@ -1,0 +1,86 @@
+
+{
+    "default": {
+        "python_version": "3.13",
+        "bin_directory": ".local/bin",
+        "log_folder_name": "ExportLogs",
+        "session_file_name": "ExportSession.json",
+        "lock_file_name": "Export.lock",
+        "log_prefix": "Export",
+        "report_prefix": "ExportReport",
+        "destination_prompt": "Select the photo export destination:",
+        "download_missing": true,
+        "incremental_export": true,
+        "cloud_arguments": [
+            "--download-missing",
+            "--use-photokit"
+        ],
+        "update_arguments": [
+            "--update"
+        ],
+        "export_arguments": [
+            "--verbose",
+            "--verbose",
+            "--timestamp",
+            "--no-progress",
+            "--theme",
+            "plain",
+            "--report"
+        ],
+        "organisation_options": {
+            "By Album": [
+                "--directory",
+                "{album}",
+                "--in-album"
+            ],
+            "Preserve Folder and Album Hierarchy": [
+                "--directory",
+                "{folder_album}",
+                "--in-album"
+            ],
+            "By Year": [
+                "--directory",
+                "{created.year}"
+            ],
+            "By Year and Month": [
+                "--directory",
+                "{created.year}/{created.mm}"
+            ],
+            "By Year, Month and Day": [
+                "--directory",
+                "{created.year}/{created.mm}/{created.dd}"
+            ],
+            "All Photos - Single Folder": [],
+            "Unassigned Photos Only": [
+                "--not-in-album"
+            ]
+        },
+        "version_options": {
+            "Originals Only": [
+                "--skip-edited"
+            ],
+            "Edited Versions Where Available": [
+                "--skip-original-if-edited"
+            ],
+            "Originals and Edited Versions": []
+        },
+        "media_options": {
+            "Photos and Videos": [],
+            "Photos Only": [
+                "--only-photos",
+                "--skip-live"
+            ],
+            "Videos Only": [
+                "--only-movies"
+            ]
+        },
+        "settings_options": [
+            "Download Missing iCloud Originals",
+            "Incremental Export"
+        ],
+        "audit_pattern": "exported|exporting|copied|updated|skipped|missing|error|failed|warning|processed:|elapsed time:|^started:|^operation:|^previous run:|^destination:|^organisation:|^versions:|^media type:|^icloud downloads:|^incremental export:|^checking|^installing|^starting|^apple photos export|^====",
+        "summary_pattern": "Processed:.*missing:.*error:",
+        "error_pattern": "missing: [1-9][0-9]*|error: [1-9][0-9]*",
+        "success_pattern": "missing: 0, error: 0([^0-9]|$)"
+    }
+}
