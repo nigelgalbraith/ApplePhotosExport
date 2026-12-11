@@ -17,6 +17,13 @@ MacOSTools/
 │   ├── SessionUtils.py
 │   ├── LoggingUtils.py
 │   └── ProcessUtils.py
+├── tests/
+│   ├── TestApplePhotosExport.py
+│   ├── TestFileFolderCopy.py
+│   ├── TestPathUtils.py
+│   ├── TestSessionUtils.py
+│   ├── TestLoggingUtils.py
+│   └── TestProcessUtils.py
 ├── LICENSE
 └── README.md
 ```
@@ -76,6 +83,22 @@ Press Control+C in Terminal. Relaunch the relevant utility and select the same d
 ## Development and testing
 
 Python uses standard-library modules and native macOS dialogs via osascript. No Perl dependency. Syntax checks and simulated workflows can run on Linux; native dialogs, actual Photos exports and macOS-specific rsync behaviour require Mac testing. The rewrite is not yet certified for production use on macOS.
+
+### Testing on Linux or macOS
+
+From the project root, using an existing Python 3.13 installation (the tests also passed on Linux Python 3.13.5):
+
+```bash
+bash -n MacOSTools.sh
+python3 -m compileall applications modules tests
+python3 -m unittest discover -s tests -p "Test*.py" -v
+```
+
+No additional Python packages, Apple Photos library or uv installation are required for these tests. Temporary directories are used for filesystem and session tests. Dialogs and external export/copy engines are mocked in application workflow tests; no actual photographs or files are transferred by these simulated workflows.
+
+On Linux, `bash MacOSTools.sh` displays the menu in preview mode. Selecting either application displays its macOS requirement and returns to the menu without installing dependencies. The macOS launch behaviour is unchanged.
+
+The suite covers 14 test methods, including all 252 export argument combinations, simulated success/failure/interruption, copy modes, legacy sessions, path safety, JSON persistence, audit logging and process locks. Passing tests do not certify native macOS execution or exhaustive safety.
 
 ## Disclaimer
 

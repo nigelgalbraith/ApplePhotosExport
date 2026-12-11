@@ -15,9 +15,9 @@ readonly BIN_DIRECTORY="$HOME/.local/bin"
 readonly UV="$BIN_DIRECTORY/uv"
 
 # Validate platform
-if [[ "$(uname -s)" != Darwin ]]; then
-    echo 'MacOSTools requires macOS.' >&2
-    exit 1
+readonly PLATFORM="$(uname -s)"
+if [[ "$PLATFORM" != Darwin ]]; then
+    echo "Preview mode: applications require macOS; no dependencies will be installed."
 fi
 
 # Main menu
@@ -30,6 +30,10 @@ while true; do
         0) exit 0 ;;
         *) echo 'Invalid option.'; continue ;;
     esac
+    if [[ "$PLATFORM" != Darwin ]]; then
+        echo "$application requires macOS."
+        continue
+    fi
     # Initialise managed Python only when an application is selected
     if [[ ! -x "$UV" ]]; then
         echo 'Installing uv into the current user account...'
