@@ -1,61 +1,43 @@
-# MacOSBashTools
+# MacOSTools
 
-Independent macOS Bash utilities with native selection dialogs, live Terminal progress, resumable operations and shared reusable modules.
+A collection of macOS IT utilities. One Bash launcher manages a user-local Python 3.13 runtime using uv; the applications and shared modules are written in Python.
 
-## Directory Structure
+## Structure
 
 ```text
-MacOSBashTools/
-├── ApplePhotosExport.sh
-├── FileFolderCopy.sh
+MacOSTools/
+├── MacOSTools.sh
+├── applications/
+│   ├── ApplePhotosExport.py
+│   └── FileFolderCopy.py
 ├── modules/
-│   ├── DialogUtils.sh
-│   ├── PathUtils.sh
-│   ├── SessionUtils.sh
-│   ├── LoggingUtils.sh
-│   └── ProcessUtils.sh
+│   ├── __init__.py
+│   ├── DialogUtils.py
+│   ├── PathUtils.py
+│   ├── SessionUtils.py
+│   ├── LoggingUtils.py
+│   └── ProcessUtils.py
 ├── LICENSE
 └── README.md
 ```
 
-## Requirements
+## Requirements and usage
 
-- macOS with `/bin/bash`, `osascript`, Perl with JSON::PP and `caffeinate`.
-- A writable destination with sufficient free space.
-- Appropriate macOS privacy permissions for Terminal and the selected files or Photos library.
-- ApplePhotosExport requires an Apple Photos library and internet access for initial dependency installation and optional iCloud downloads.
-- FileFolderCopy requires the system `/usr/bin/rsync`; no additional installation is performed.
+Use a compatible macOS release with Terminal, osascript, caffeinate and, for copying, rsync. Internet access is normally required on first use. Python and uv are installed into the current user's account when needed; no Homebrew or system-wide Python installation is required. Administrator privileges are not normally required. Allow appropriate Photos, Automation and filesystem permissions when prompted. Compatibility with every macOS version is not guaranteed.
 
-The tools are intended for macOS, not Windows or Linux. Linux can be used for shell syntax checks and some filesystem and JSON tests.
-
-## Running the Utilities
-
-1. Extract the archive.
-2. Open Terminal on the Mac.
-3. Type `cd ` (including the space), drag the extracted `MacOSBashTools` folder into Terminal, and press Return.
-4. Run the desired command below.
-
-### ApplePhotosExport
+Extract the archive, open Terminal in the extracted folder and run:
 
 ```bash
-/bin/bash ApplePhotosExport.sh
+/bin/bash MacOSTools.sh
 ```
 
-### FileFolderCopy
-
-```bash
-/bin/bash FileFolderCopy.sh
-```
-
-Both programs run independently. Keep the shared `modules` folder alongside the application scripts. No application compilation, standalone AppleScript launcher or build script is required. Terminal stays open for progress and errors. Approve relevant macOS access prompts if required.
+Choose 1 for Apple Photos Export, 2 for File and Folder Copy, or 0 to exit. The menu returns after an application exits. The launcher installs uv into `~/.local/bin` if missing and requests managed Python 3.13. ApplePhotosExport installs OSXPhotos separately with uv if needed. These installations remain in the user account after use. Review and obtain customer approval before installing dependencies.
 
 ## ApplePhotosExport
 
-Exports photographs and videos using [OSXPhotos](https://github.com/RhetTbull/osxphotos). Missing dependencies are installed through [uv](https://github.com/astral-sh/uv), using Python 3.13. Homebrew is not required.
+Select a destination, then choose New Export or Resume Export if a saved session exists. For a new export, select organisation, versions, media and additional settings, then confirm.
 
-### Export Organisation
-
-| Option | Example |
+| Organisation | Example |
 |---|---|
 | By Album | Family/IMG_1234.JPG |
 | Preserve Folder and Album Hierarchy | Family/Christmas/IMG_1234.JPG |
@@ -65,92 +47,36 @@ Exports photographs and videos using [OSXPhotos](https://github.com/RhetTbull/os
 | All Photos - Single Folder | IMG_1234.JPG |
 | Unassigned Photos Only | IMG_1234.JPG |
 
-### Export Versions and Media
+Versions: Originals Only; Edited Versions Where Available; Originals and Edited Versions.
 
-- Originals Only; Edited Versions Where Available; Originals and Edited Versions.
-- Photos and Videos; Photos Only; Videos Only.
-- Download Missing iCloud Originals and Incremental Export are selected by default for new exports.
+Media: Photos and Videos; Photos Only; Videos Only.
 
-### Usage
+Additional settings: Download Missing iCloud Originals and Incremental Export (both selected by default). Resume reuses saved settings and enables incremental export. The original Photos library is not intentionally modified; iCloud downloads may populate local originals. Use separate destinations for different organisation methods. Photos in multiple albums may appear in multiple exported folders.
 
-Select the destination first. Choose New Export or Resume Export if a saved session exists. For a new export, select organisation, versions, media and additional settings, then confirm. Resume restores the saved export configuration and enables incremental export.
-
-The original export argument construction, dependencies and session format from the supplied Bash application are retained.
-
-### Logs and Session Files
-
-```text
-SelectedDestination/
-├── ExportLogs/
-│   ├── ExportSession.json
-│   ├── ExportProgress_<timestamp>_<pid>.txt
-│   ├── ExportAudit_<timestamp>_<pid>.txt
-│   └── ExportReport_<timestamp>_<pid>.csv
-└── .osxphotos_export.db
-```
-
-Exported files and folders also appear in the destination. Do not delete the session file or OSXPhotos database when resuming. Use separate destinations for different organisation methods. Photos belonging to multiple albums can appear in multiple folders. Review reports for missing photos and errors.
+`ExportLogs/` contains `ExportSession.json`, timestamped `ExportProgress_*.txt`, `ExportAudit_*.txt` and `ExportReport_*.csv` (generated by OSXPhotos). Retain the session and `.osxphotos_export.db` for resume. Review the native export summary and CSV for missing files or errors.
 
 ## FileFolderCopy
 
-Copies multiple source files and folders from different locations or drives into one destination. Selected folder names and internal hierarchies are retained. It is a copy utility, not a move or deletion synchronisation tool.
-
-### Usage
-
-1. Select one destination folder.
-2. If a session exists, choose New Copy or Resume Copy.
-3. For a new copy, use Add Files or Add Folders repeatedly to select sources. Multiple selections in each chooser are supported.
-4. View Selected Sources or Remove Selected Sources as needed, then choose Continue.
-5. Select the copy mode and review the source and destination summary.
-6. Confirm Start Copy. Terminal displays rsync progress and a final summary.
-
-### Copy Modes
+Select a single destination. Choose New Copy or Resume Copy if a saved session exists. Add files and folders from multiple locations, view or remove selections, then choose Continue. Select a mode and confirm. Selected folder names and their internal hierarchy are retained.
 
 | Mode | Behaviour |
 |---|---|
-| Skip Existing Files (default) | Transfer missing files; existing directories can still have metadata updated. |
-| Update Changed Files | Transfer new files and files whose size or modification time differs. Not a checksum comparison. |
-| Overwrite Existing Files | Retransfer source files even if size and modification time match. |
+| Skip Existing Files | Copy missing files only |
+| Update Changed Files | Use rsync's normal size and modification-time comparison |
+| Overwrite Existing Files | Force transfers even when size and modification time match |
 
-Update and Overwrite can replace destination file contents. No mode deletes extra destination files. Existing incompatible file/folder types and unsafe links are rejected rather than automatically replaced.
+No source deletion or destination synchronisation deletions. Overwrite and update can replace destination files. Source overlaps, duplicate names, symbolic links, incompatible targets and unsafe hard-linked destination files are rejected. This is not a complete system backup; metadata preservation depends on rsync and the destination filesystem. Paths containing line breaks are unsupported.
 
-Example: selecting Documents, Pictures and Accounts.xlsx produces:
+`CopyLogs/` contains `CopySession.json`, timestamped `CopyProgress_*.txt` and `CopyAudit_*.txt`. Previous numbered source fields are supported; new sessions also include a native JSON sources list. Resume repeats the saved operation using the saved copy mode.
 
-```text
-SelectedDestination/
-├── Documents/
-├── Pictures/
-├── Accounts.xlsx
-└── CopyLogs/
-    ├── CopySession.json
-    ├── CopyProgress_<timestamp>_<pid>.txt
-    └── CopyAudit_<timestamp>_<pid>.txt
-```
+## Stopping and restarting
 
-### Safety and Limitations
+Press Control+C in Terminal. Relaunch the relevant utility and select the same destination and Resume. Do not disconnect drives during operation. Both tools use per-user application locks, live progress and caffeinate during transfers. Verify output before deleting original data. Keep existing backups.
 
-- Rejects overlapping sources and destinations, duplicate source names (including conservative case/Unicode comparisons), and unsafe existing target entries.
-- Symbolic links and special files inside source trees are rejected. Existing target symlinks and hardlinked regular files at matching paths are rejected.
-- Paths selected in dialogs cannot contain line breaks. The filesystem root is not accepted as a destination or source.
-- `CopyLogs` is reserved for session and log data.
-- Uses rsync archive mode without preserving owner/group or special files. File permissions and modification times are requested; macOS extended attributes, ACLs, resource forks and creation dates are not guaranteed. This is not a complete system backup tool.
-- Keep drives connected; do not modify source or destination trees during copying. Validation is not protection against concurrent filesystem changes.
-- A failed source stops the operation; earlier completed copies remain. No automatic rollback is performed.
+## Development and testing
 
-## Stopping and Restarting
+Python uses standard-library modules and native macOS dialogs via osascript. No Perl dependency. Syntax checks and simulated workflows can run on Linux; native dialogs, actual Photos exports and macOS-specific rsync behaviour require Mac testing. The rewrite is not yet certified for production use on macOS.
 
-Press **Control+C** in Terminal. Run the same script again, choose the same destination, then select Resume Export or Resume Copy.
+## Disclaimer
 
-FileFolderCopy reuses the saved source list and copy mode. It reruns the copy from the saved sources: Skip and Update avoid retransferring qualifying completed files; Overwrite retransfers files. Resume is not guaranteed to continue a partially transferred file byte-for-byte. Incomplete temporary transfers are not intentionally retained.
-
-Both tools use per-user, per-application process locks, timestamped logs and sleep prevention during their underlying operations. Do not run different utilities against the same destination concurrently.
-
-## Development and Testing
-
-Bash is the main language. Shared modules provide generic dialog, path, session, logging and process functions. AppleScript is used only through `osascript` for dialogs. Each main script contains its own configuration and application-specific logic.
-
-The release has been checked for Bash syntax and selected filesystem, session and rsync behaviours on Linux. Native macOS dialogs, the system rsync version, Photos access, actual export, sleep prevention and end-to-end macOS execution have not been tested. Keep the original export utility and test with disposable data and a new destination before using either tool on important files.
-
-## License and Disclaimer
-
-See LICENSE. Provided as-is, without warranty. Maintain verified backups, and verify copied or exported data before removing originals. ApplePhotosExport is independent and is not affiliated with Apple Inc.
+Provided as-is without warranty. Maintain verified backups. Independent project, not affiliated with Apple Inc. See LICENSE.
